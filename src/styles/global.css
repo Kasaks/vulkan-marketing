@@ -554,7 +554,7 @@ body.modal-open{overflow:hidden}
 .blog-article-page .blog-breadcrumbs{margin-bottom:58px}
 .blog-article{max-width:1130px;margin-inline:auto}
 .blog-article-header{max-width:940px;margin-bottom:52px}
-.blog-article-header h1{
+.blog-article-header h1,.program-title{
   font-size:clamp(1.5rem, .875rem + 3.2vw, 3.625rem);
   line-height:1.13;
   letter-spacing:-.045em;

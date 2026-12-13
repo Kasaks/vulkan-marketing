@@ -39,7 +39,9 @@ if (menuButton && mainNav) {
 
 document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(carousel => {
   const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-slide]'));
-  const counter = carousel.querySelector<HTMLElement>('[data-count]');
+  const counters = carousel.querySelectorAll<HTMLElement>('[data-count]');
+  const dialog = carousel.querySelector<HTMLDialogElement>('[data-carousel-dialog]');
+  const expandedImage = dialog?.querySelector<HTMLImageElement>('[data-carousel-expanded]');
   let active = 0;
   const render = () => {
     slides.forEach((slide, index) => {
@@ -47,17 +49,22 @@ document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(carousel => {
       slide.setAttribute('aria-hidden', String(index !== active));
       slide.inert = index !== active;
     });
-    if (counter) {
+    counters.forEach(counter => {
       counter.replaceChildren(document.createTextNode(String(active + 1).padStart(2, '0') + ' '));
       const total = document.createElement('span');
       total.textContent = '/ ' + String(slides.length).padStart(2, '0');
       counter.append(total);
       counter.setAttribute('aria-label', `${active + 1} из ${slides.length}`);
+    });
+    const activeImage = slides[active]?.querySelector('img');
+    if (dialog?.open && expandedImage && activeImage) {
+      expandedImage.alt = activeImage.alt;
+      expandedImage.src = activeImage.src;
     }
   };
   const move = (offset: number) => { active = (active + offset + slides.length) % slides.length; render(); };
-  carousel.querySelector('[data-prev]')?.addEventListener('click', () => move(-1));
-  carousel.querySelector('[data-next]')?.addEventListener('click', () => move(1));
+  carousel.querySelectorAll('[data-prev]').forEach(button => button.addEventListener('click', () => move(-1)));
+  carousel.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => move(1)));
   carousel.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1);
@@ -70,6 +77,20 @@ document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(carousel => {
     const dy = event.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
   }, { passive: true });
+
+  if (dialog) {
+    carousel.querySelectorAll('[data-carousel-enlarge]').forEach(trigger => trigger.addEventListener('click', event => {
+      if (!openDialog(dialog.id)) return;
+      event.preventDefault();
+      render();
+    }));
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (!dialog.open) slides[active]?.querySelector<HTMLElement>('[data-carousel-enlarge]')?.focus({ preventScroll: true });
+    });
+  }
   render();
 });
 

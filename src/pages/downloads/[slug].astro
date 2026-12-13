@@ -18,16 +18,16 @@ const hasDownloadBlock = program.description.some(block => typeof block !== 'str
 <BaseLayout title={`${program.title} — Вулкан Маркетинг`} description={program.summary} protectedDownload>
   <SiteHeader active="downloads" />
   <main id="main" class="downloads-page">
-    <div class="container">
+    <div class="container program-layout">
       <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/downloads/">Центр загрузок</a><span aria-hidden="true">/</span><span aria-current="page">{program.title}</span></nav>
-      <h1>{program.title}</h1>
+      <h1 class="program-title">{program.title}</h1>
       <div class="program-description">
-        {program.description.map(block => {
+        {program.description.map((block, index) => {
           if (typeof block === 'string') return <p class:list={{ 'program-warning': block.startsWith('! ') }}>{block}</p>;
           switch (block.type) {
             case 'heading': return <h2>{block.text}</h2>;
             case 'download': return <ProgramArchive program={program} />;
-            case 'gallery': return <ProgramGallery slug={program.slug} images={block.images} />;
+            case 'gallery': return <ProgramGallery slug={program.slug} images={block.images} galleryId={`program-gallery-${index}`} />;
             case 'contact': return (
               <a class="button button-primary" href="/#contact" data-dialog-open="contact-dialog" aria-haspopup="dialog">
                 Обсудить задачу <Icon name="arrow" size={20} />
