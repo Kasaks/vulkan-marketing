@@ -2,25 +2,39 @@
 import type { ProgramImage } from '../data/programs.mjs';
 import Icon from './Icon.astro';
 
-interface Props { slug: string; images: ProgramImage[]; }
-const { slug, images } = Astro.props;
+interface Props { slug: string; images: ProgramImage[]; galleryId: string; }
+const { slug, images, galleryId } = Astro.props;
+const slidesId = `${galleryId}-slides`;
+const dialogId = `${galleryId}-dialog`;
+const expandedId = `${galleryId}-expanded`;
+const count = `01 / ${String(images.length).padStart(2, '0')}`;
 ---
 <div class="program-gallery" data-carousel role="group" aria-roledescription="карусель" aria-label="Скриншоты выполненного удаления" tabindex="0">
-  <div id="program-screenshots">
+  <div id={slidesId}>
     {images.map((image, index) => {
       const source = `/images/programs/${slug}/${image.file}`;
       return (
         <figure data-slide data-active={index === 0 ? 'true' : 'false'}>
-          <a href={source} target="_blank" rel="noopener" aria-label={`Открыть скриншот: ${image.alt}`}>
+          <a class="program-gallery-trigger" href={source} data-carousel-enlarge aria-haspopup="dialog" aria-controls={dialogId} aria-label={`Увеличить скриншот: ${image.alt}`}>
             <img src={source} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            <span class="article-image-indicator"><Icon name="zoom-in" size={20} /></span>
           </a>
         </figure>
       );
     })}
   </div>
   {images.length > 1 && <div class="carousel-controls program-gallery-controls">
-    <button class="round-button previous" type="button" data-prev aria-label="Предыдущий скриншот" aria-controls="program-screenshots"><Icon name="arrow" size={22} /></button>
-    <span data-count aria-live="polite" aria-atomic="true">01 / {String(images.length).padStart(2, '0')}</span>
-    <button class="round-button" type="button" data-next aria-label="Следующий скриншот" aria-controls="program-screenshots"><Icon name="arrow" size={22} /></button>
+    <button class="round-button previous" type="button" data-prev aria-label="Предыдущий скриншот" aria-controls={slidesId}><Icon name="arrow" size={22} /></button>
+    <span data-count aria-live="polite" aria-atomic="true">{count}</span>
+    <button class="round-button" type="button" data-next aria-label="Следующий скриншот" aria-controls={slidesId}><Icon name="arrow" size={22} /></button>
   </div>}
+  <dialog id={dialogId} class="program-gallery-dialog" data-carousel-dialog aria-label="Просмотр скриншотов">
+    <button class="icon-button" type="button" data-close aria-label="Закрыть" autofocus><Icon name="close" /></button>
+    <img id={expandedId} data-carousel-expanded alt="" />
+    {images.length > 1 && <div class="carousel-controls program-gallery-controls">
+      <button class="round-button previous" type="button" data-prev aria-label="Предыдущий скриншот" aria-controls={expandedId}><Icon name="arrow" size={22} /></button>
+      <span data-count aria-live="polite" aria-atomic="true">{count}</span>
+      <button class="round-button" type="button" data-next aria-label="Следующий скриншот" aria-controls={expandedId}><Icon name="arrow" size={22} /></button>
+    </div>}
+  </dialog>
 </div>
