@@ -6,9 +6,27 @@ import { archiveName, programs } from '../src/data/programs.mjs';
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const versionPattern = /^\d{1,5}\.\d{1,5}\.\d{1,5}$/;
 const hashPattern = /^[0-9a-f]{64}$/;
+const imagePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
 const zipSignature = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
 const archiveFolder = new URL('../software-archives/', import.meta.url);
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
+const isDimension = value => Number.isSafeInteger(value) && value > 0;
+
+function isDescriptionBlock(block) {
+  if (typeof block === 'string') return hasText(block);
+  if (!block || typeof block !== 'object') return false;
+  switch (block.type) {
+    case 'heading': return hasText(block.text);
+    case 'download':
+    case 'contact': return true;
+    case 'gallery':
+      return Array.isArray(block.images) && block.images.length > 0
+        && block.images.every(image => image && typeof image.file === 'string'
+          && imagePattern.test(image.file) && hasText(image.alt)
+          && isDimension(image.width) && isDimension(image.height));
+    default: return false;
+  }
+}
 
 function validateCatalog() {
   if (!Array.isArray(programs)) throw new Error('The programs catalog must be an array.');
@@ -20,10 +38,14 @@ function validateCatalog() {
       || typeof program.sha256 !== 'string' || !hashPattern.test(program.sha256)
       || !hasText(program.title) || !hasText(program.summary)
       || !Array.isArray(program.description) || !program.description.length
-      || !program.description.every(hasText)) {
+      || !program.description.every(isDescriptionBlock)) {
       throw new Error(`Invalid program catalog entry at index ${index}.`);
     }
     if (slugs.has(program.slug)) throw new Error(`Duplicate program slug: ${program.slug}`);
+    const controls = program.description.filter(block => typeof block !== 'string' && block.type !== 'heading');
+    if (new Set(controls.map(block => block.type)).size !== controls.length) {
+      throw new Error(`Duplicate program control: ${program.slug}`);
+    }
     slugs.add(program.slug);
   }
 }
