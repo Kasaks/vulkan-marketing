@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Icon from '../../components/Icon.astro';
+import { programs, programPage } from '../../data/programs.mjs';
+import '../../styles/downloads.css';
+
+const description = 'Рабочие программы агентства «Вулкан Маркетинг» для задач маркетинга и работы с Авито.';
+---
+<BaseLayout title="Загрузки — Вулкан Маркетинг" description={description} noIndex={!programs.length}>
+  <SiteHeader active="downloads" />
+  <main id="main" class="downloads-page">
+    <div class="container">
+      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Загрузки</span></nav>
+      <h1>Загрузки</h1>
+      <p class="downloads-lead">{description}</p>
+      {programs.length ? (
+        <ul class="download-list">
+          {programs.map(program => (
+            <li>
+              <a class="download-card" href={programPage(program)}>
+                <h2>{program.title}</h2>
+                <p>{program.summary}</p>
+                <Icon name="arrow" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="download-empty">Пока нет опубликованных программ.</p>}
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

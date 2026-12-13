@@ -5,3 +5,4 @@ dist/
 .env.*
 !.env.example
 .sites-runtime/
+software-archives/

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { contacts, contactIntro, navigation, navigationHref } from '../data/site';
-interface Props { active?: 'home' | 'blog'; }
+interface Props { active?: 'home' | 'blog' | 'downloads'; }
 const { active = 'home' } = Astro.props;
 const contactHref = navigationHref('contact', Astro.url.pathname);
 ---
@@ -15,7 +15,7 @@ const contactHref = navigationHref('contact', Astro.url.pathname);
       <Icon name="close" />
     </button>
     <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
-      {navigation.map(link => <a href={navigationHref(link.anchor, Astro.url.pathname)} aria-current={active === 'blog' && link.anchor === 'blog' ? 'page' : undefined}>{link.label}</a>)}
+      {navigation.map(link => <a href={navigationHref(link.anchor, Astro.url.pathname)} aria-current={active === link.anchor ? 'page' : undefined}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-label="Переключить тему"><span class="sun"><Icon name="sun" size={18} /></span><span class="moon"><Icon name="moon" size={18} /></span></button>

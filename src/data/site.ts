@@ -12,10 +12,12 @@ export const navigation = [
   { anchor: 'contact', label: 'Контакты' },
   { anchor: 'services', label: 'Форматы' },
   { anchor: 'blog', label: 'Блог' },
+  { anchor: 'downloads', label: 'Загрузки' },
 ];
 
 export function navigationHref(anchor: string, pathname: string) {
   if (anchor === 'blog') return '/blog/';
+  if (anchor === 'downloads') return '/downloads/';
   return pathname === '/' ? `#${anchor}` : `/#${anchor}`;
 }
 
