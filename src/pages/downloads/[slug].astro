@@ -13,9 +13,10 @@ export function getStaticPaths() {
 }
 
 const { program } = Astro.props;
+const downloadGoal = program.slug === 'vulkan-archive-cleaner' ? 'download_vulkan_archive_cleaner' : undefined;
 const hasDownloadBlock = program.description.some(block => typeof block !== 'string' && block.type === 'download');
 ---
-<BaseLayout title={`${program.title} — Вулкан Маркетинг`} description={program.summary} protectedDownload>
+<BaseLayout title={`${program.title} — Вулкан Маркетинг`} description={program.summary} protectedDownload downloadGoal={downloadGoal}>
   <SiteHeader active="downloads" />
   <main id="main" class="downloads-page">
     <div class="container program-layout">
