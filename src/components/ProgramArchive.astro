@@ -1,0 +1,16 @@
+---
+import type { Program } from '../data/programs.mjs';
+import { archiveName, archiveUrl } from '../data/programs.mjs';
+
+interface Props { program: Program; }
+const { program } = Astro.props;
+---
+<section class="program-release" id="download" aria-label="Архив программы">
+  <a class="button button-primary program-download" href={archiveUrl(program)} download={archiveName(program)}>
+    Скачать архив расширения
+  </a>
+  <dl>
+    <div><dt>Версия</dt><dd>{program.version}</dd></div>
+    <div><dt>SHA-256</dt><dd><code>{program.sha256}</code></dd></div>
+  </dl>
+</section>

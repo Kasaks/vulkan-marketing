@@ -2,7 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { archiveName, archiveUrl, programs } from '../../data/programs.mjs';
+import Icon from '../../components/Icon.astro';
+import ProgramArchive from '../../components/ProgramArchive.astro';
+import ProgramGallery from '../../components/ProgramGallery.astro';
+import { programs } from '../../data/programs.mjs';
 import '../../styles/downloads.css';
 
 export function getStaticPaths() {
@@ -10,24 +13,30 @@ export function getStaticPaths() {
 }
 
 const { program } = Astro.props;
+const hasDownloadBlock = program.description.some(block => typeof block !== 'string' && block.type === 'download');
 ---
 <BaseLayout title={`${program.title} — Вулкан Маркетинг`} description={program.summary} protectedDownload>
   <SiteHeader active="downloads" />
   <main id="main" class="downloads-page">
     <div class="container">
-      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/downloads/">Загрузки</a><span aria-hidden="true">/</span><span aria-current="page">{program.title}</span></nav>
+      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/downloads/">Центр загрузок</a><span aria-hidden="true">/</span><span aria-current="page">{program.title}</span></nav>
       <h1>{program.title}</h1>
-      <p class="downloads-lead">{program.summary}</p>
       <div class="program-description">
-        {program.description.map(paragraph => <p>{paragraph}</p>)}
+        {program.description.map(block => {
+          if (typeof block === 'string') return <p class:list={{ 'program-warning': block.startsWith('! ') }}>{block}</p>;
+          switch (block.type) {
+            case 'heading': return <h2>{block.text}</h2>;
+            case 'download': return <ProgramArchive program={program} />;
+            case 'gallery': return <ProgramGallery slug={program.slug} images={block.images} />;
+            case 'contact': return (
+              <a class="button button-primary" href="/#contact" data-dialog-open="contact-dialog" aria-haspopup="dialog">
+                Обсудить задачу <Icon name="arrow" size={20} />
+              </a>
+            );
+          }
+        })}
+        {!hasDownloadBlock && <ProgramArchive program={program} />}
       </div>
-      <section class="program-release" aria-label="Архив программы">
-        <a class="button button-outline" href={archiveUrl(program)} download={archiveName(program)}>Скачать ZIP</a>
-        <dl>
-          <div><dt>Версия</dt><dd>{program.version}</dd></div>
-          <div><dt>SHA-256</dt><dd><code>{program.sha256}</code></dd></div>
-        </dl>
-      </section>
     </div>
   </main>
   <SiteFooter />

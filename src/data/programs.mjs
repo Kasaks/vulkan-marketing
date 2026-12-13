@@ -1,6 +1,8 @@
 import catalog from './programs.json' with { type: 'json' };
 
-/** @typedef {{ slug: string, title: string, summary: string, description: string[], version: string, sha256: string }} Program */
+/** @typedef {{ file: string, alt: string, width: number, height: number }} ProgramImage */
+/** @typedef {string | { type: 'heading', text: string } | { type: 'gallery', images: ProgramImage[] } | { type: 'download' | 'contact' }} ProgramBlock */
+/** @typedef {{ slug: string, title: string, summary: string, description: ProgramBlock[], version: string, sha256: string }} Program */
 
 /** @type {Program[]} */
 export const programs = catalog;

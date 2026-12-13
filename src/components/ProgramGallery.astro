@@ -1,0 +1,26 @@
+---
+import type { ProgramImage } from '../data/programs.mjs';
+import Icon from './Icon.astro';
+
+interface Props { slug: string; images: ProgramImage[]; }
+const { slug, images } = Astro.props;
+---
+<div class="program-gallery" data-carousel role="group" aria-roledescription="карусель" aria-label="Скриншоты выполненного удаления" tabindex="0">
+  <div id="program-screenshots">
+    {images.map((image, index) => {
+      const source = `/images/programs/${slug}/${image.file}`;
+      return (
+        <figure data-slide data-active={index === 0 ? 'true' : 'false'}>
+          <a href={source} target="_blank" rel="noopener" aria-label={`Открыть скриншот: ${image.alt}`}>
+            <img src={source} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+          </a>
+        </figure>
+      );
+    })}
+  </div>
+  {images.length > 1 && <div class="carousel-controls program-gallery-controls">
+    <button class="round-button previous" type="button" data-prev aria-label="Предыдущий скриншот" aria-controls="program-screenshots"><Icon name="arrow" size={22} /></button>
+    <span data-count aria-live="polite" aria-atomic="true">01 / {String(images.length).padStart(2, '0')}</span>
+    <button class="round-button" type="button" data-next aria-label="Следующий скриншот" aria-controls="program-screenshots"><Icon name="arrow" size={22} /></button>
+  </div>}
+</div>

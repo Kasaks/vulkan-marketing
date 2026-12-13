@@ -65,8 +65,87 @@
   margin-block-start: 2rem;
 }
 
-.program-description p + p {
-  margin-block-start: .85rem;
+.program-description {
+  display: grid;
+  gap: .9rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.program-description h2 {
+  margin-block-start: 1.4rem;
+  font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+}
+
+.program-description > .button {
+  justify-self: start;
+  max-inline-size: 100%;
+}
+
+.program-warning {
+  padding: .9rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.program-description .program-release {
+  inline-size: 100%;
+  margin-block-start: .5rem;
+}
+
+.program-download {
+  inline-size: 100%;
+  padding-inline: .75rem;
+  color: #08151d;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  text-align: center;
+  white-space: normal;
+}
+
+.program-download:hover {
+  background: var(--accent);
+}
+
+.program-gallery {
+  min-inline-size: 0;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  touch-action: pan-y pinch-zoom;
+}
+
+.program-gallery figure {
+  display: grid;
+  min-block-size: min(52svh, 30rem);
+  margin: 0;
+  place-items: center;
+}
+
+.program-gallery img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: min(52svh, 30rem);
+  border-radius: .5rem;
+}
+
+.program-gallery-controls {
+  justify-content: center;
+  margin-block-start: .75rem;
+}
+
+.program-gallery-controls .round-button {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.program-gallery-controls [data-count] {
+  min-inline-size: 4rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .program-release dl, .program-release dl > div + div {
