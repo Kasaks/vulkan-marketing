@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { existsSync } from 'node:fs';
 import { loadEnvFile } from 'node:process';
+import { programDownloads } from './scripts/program-downloads.mjs';
 
 // Astro evaluates its config before Vite loads .env. Node reads it here too.
 if (existsSync('.env')) loadEnvFile('.env');
@@ -13,6 +14,7 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
+  integrations: [programDownloads()],
   markdown: {
     // Keep the supplied punctuation and only the explicit links in the article text.
     processor: satteri({ features: { smartPunctuation: false, gfm: false } }),

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { archiveName, archiveUrl, programs } from '../../data/programs.mjs';
+import '../../styles/downloads.css';
+
+export function getStaticPaths() {
+  return programs.map(program => ({ params: { slug: program.slug }, props: { program } }));
+}
+
+const { program } = Astro.props;
+---
+<BaseLayout title={`${program.title} — Вулкан Маркетинг`} description={program.summary} protectedDownload>
+  <SiteHeader active="downloads" />
+  <main id="main" class="downloads-page">
+    <div class="container">
+      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/downloads/">Загрузки</a><span aria-hidden="true">/</span><span aria-current="page">{program.title}</span></nav>
+      <h1>{program.title}</h1>
+      <p class="downloads-lead">{program.summary}</p>
+      <div class="program-description">
+        {program.description.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+      <section class="program-release" aria-label="Архив программы">
+        <a class="button button-outline" href={archiveUrl(program)} download={archiveName(program)}>Скачать ZIP</a>
+        <dl>
+          <div><dt>Версия</dt><dd>{program.version}</dd></div>
+          <div><dt>SHA-256</dt><dd><code>{program.sha256}</code></dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

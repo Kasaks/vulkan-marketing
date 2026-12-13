@@ -1,0 +1,82 @@
+.downloads-page {
+  min-block-size: 55vh;
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3.5rem, 7vw, 6rem);
+}
+
+.downloads-page .blog-breadcrumbs {
+  margin-block-end: clamp(2rem, 5vw, 4rem);
+}
+
+.downloads-page h1 {
+  max-inline-size: 25ch;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.downloads-lead, .program-description {
+  max-inline-size: 65ch;
+  margin-block-start: 1.25rem;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.download-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 2rem;
+  max-inline-size: 70rem;
+  list-style: none;
+}
+
+.download-card, .download-empty, .program-release {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+}
+
+.download-card {
+  position: relative;
+  display: block;
+  block-size: 100%;
+  padding-inline-end: 3.5rem;
+}
+
+.download-card:hover {
+  border-color: var(--accent);
+}
+
+.download-card svg {
+  position: absolute;
+  inset-block-start: clamp(1.25rem, 3vw, 2rem);
+  inset-inline-end: 1.25rem;
+  color: var(--accent);
+}
+
+.download-card h2 {
+  margin-block-end: .75rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.download-empty, .program-release {
+  max-inline-size: 48rem;
+  margin-block-start: 2rem;
+}
+
+.program-description p + p {
+  margin-block-start: .85rem;
+}
+
+.program-release dl, .program-release dl > div + div {
+  margin-block-start: 1rem;
+}
+
+.program-release dt {
+  color: var(--muted);
+}
+
+.program-release dd {
+  overflow-wrap: anywhere;
+}
