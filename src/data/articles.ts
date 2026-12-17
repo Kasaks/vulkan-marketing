@@ -11,7 +11,7 @@ type ArticleMetadata = {
   title: string;
   excerpt: string;
   images: string[];
-  originalUrl: string;
+  originalUrl?: string;
   publishedAt?: string;
 };
 
