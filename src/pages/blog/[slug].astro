@@ -56,10 +56,10 @@ const related = articles.filter(item => item.slug !== article.slug).slice(0, 2);
                   {section.images?.map((src, i) => <figure><img src={src} alt={`Иллюстрация к статье «${article.title}», ${i + 1}`} loading="lazy" decoding="async" /></figure>)}
                 </section>)}
               </div>}
-          <div class="blog-source-link">
+          {(isPreview || article.originalUrl) && <div class="blog-source-link">
             <p>{isPreview ? 'Оригинальная публикация доступна на канале автора.' : 'Материал также опубликован на Дзене.'}</p>
             <a href={article.originalUrl || dzenChannelUrl} target="_blank" rel="noopener noreferrer">{isPreview ? 'Открыть канал на Дзене' : 'Открыть оригинал на Дзене'} <Icon name="arrow" size={20} /></a>
-          </div>
+          </div>}
           {!isPreview && <section class="blog-article-contacts" aria-labelledby="article-contacts-title">
             <h2 id="article-contacts-title">Наши контакты</h2>
             <p>{contactIntro}</p>
