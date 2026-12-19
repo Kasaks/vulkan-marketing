@@ -8,8 +8,9 @@ import Icon from '../components/Icon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import ServiceCards from '../components/ServiceCards.astro';
 import { dzenChannelUrl, latestArticles } from '../data/articles';
-import { services, contactIntro, contacts, telegramChannelUrl } from '../data/site';
+import { servicesHeading, servicesIntro, contactIntro, contacts, telegramChannelUrl } from '../data/site';
 import '../styles/landing.css';
 
 const blogCards = latestArticles(3);
@@ -105,35 +106,9 @@ const blogCards = latestArticles(3);
 
     <section class="section-space" id="services" aria-labelledby="services-heading">
       <div class="container">
-        <h2 id="services-heading">Форматы сотрудничества</h2>
-        <p class="formats-intro">Можно прийти за планом улучшений, передать профиль на ведение, заказать запуск или освоить автозагрузку на своём проекте.</p>
-        <div class="formats-list">
-          {services.map(service => (
-            <article class="format-card" id={`${service.id}-details`}>
-              <div class="format-heading">
-                <span class="service-icon"><Icon name={service.icon} size={27} /></span>
-                <h3>{service.title}</h3>
-                <div class="format-price"><strong>{service.price}</strong>{service.unit && <span>{service.unit}</span>}</div>
-              </div>
-              <div class="format-content">
-                {service.overview.map(paragraph => <p>{paragraph}</p>)}
-                <details>
-                  <summary>Что входит</summary>
-                  {typeof service.includes === 'string'
-                    ? <p>{service.includes}</p>
-                    : <ol>{service.includes.map(item => <li>{item}</li>)}</ol>}
-                  {service.includesExtras && (
-                    <>
-                      <p>{service.includesExtras.title}</p>
-                      <ul>{service.includesExtras.items.map(item => <li>{item}</li>)}</ul>
-                    </>
-                  )}
-                </details>
-                <a class="button button-outline" href="#contact" data-dialog-open="contact-dialog" aria-haspopup="dialog">{service.action} <Icon name="arrow" size={17} /></a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <h2 id="services-heading">{servicesHeading}</h2>
+        <p class="formats-intro">{servicesIntro}</p>
+        <ServiceCards />
       </div>
     </section>
 

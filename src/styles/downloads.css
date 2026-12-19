@@ -61,7 +61,7 @@
   color: var(--accent);
 }
 
-.download-card h2 {
+.download-card :is(h2, h3) {
   margin-block-end: .75rem;
   font-size: clamp(1.35rem, 3vw, 2rem);
   overflow-wrap: anywhere;

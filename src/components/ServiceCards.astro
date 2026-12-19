@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { navigationHref, servicePage, services } from '../data/site';
+import '../styles/landing.css';
+
+interface Props { headingLevel?: 'h2' | 'h3'; }
+const { headingLevel: Heading = 'h3' } = Astro.props;
+const contactHref = navigationHref('contact', Astro.url.pathname);
+---
+<div class="formats-list">
+  {services.map(service => (
+    <article class="format-card" id={`${service.id}-details`}>
+      <div class="format-heading">
+        <span class="service-icon" aria-hidden="true"><Icon name={service.icon} size={27} /></span>
+        <Heading><a href={servicePage(service)}>{service.title}</a></Heading>
+        <div class="format-price"><strong>{service.price}</strong>{service.unit && <span>{service.unit}</span>}</div>
+      </div>
+      <div class="format-content">
+        {service.overview.map(paragraph => <p>{paragraph}</p>)}
+        <div class="format-actions">
+          <a class="button button-outline" href={servicePage(service)} aria-label={`Что входит в услугу «${service.title}»`}>Что входит <Icon name="arrow" size={17} /></a>
+          <a class="button button-outline" href={contactHref} data-dialog-open="contact-dialog" aria-haspopup="dialog">{service.action} <Icon name="arrow" size={17} /></a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

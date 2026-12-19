@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { contacts, contactIntro, navigation, navigationHref } from '../data/site';
-interface Props { active?: 'home' | 'blog' | 'downloads'; }
+interface Props { active?: 'home' | 'services' | 'blog' | 'downloads'; }
 const { active = 'home' } = Astro.props;
 const contactHref = navigationHref('contact', Astro.url.pathname);
 ---

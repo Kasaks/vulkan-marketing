@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site as data } from '../data/site';
+import { servicePage, services, site as data } from '../data/site';
 import { articles } from '../data/articles';
 import { programs, programPage } from '../data/programs.mjs';
 
@@ -7,6 +7,8 @@ export const GET: APIRoute = ({ site }) => {
   const indexable = !data.demoMode && import.meta.env.SITE_INDEXABLE === 'true';
   const pages = [
     '/',
+    '/services/',
+    ...services.map(servicePage),
     '/blog/',
     ...articles.filter(article => article.status === 'published')
       .map(article => `/blog/${article.slug}/`),
