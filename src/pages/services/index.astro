@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { servicesHeading, servicesIntro } from '../../data/site';
+import '../../styles/services.css';
+---
+<BaseLayout title={`${servicesHeading} — Вулкан Маркетинг`} description={servicesIntro}>
+  <SiteHeader active="services" />
+  <main id="main" class="services-page">
+    <div class="container">
+      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка">
+        <a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{servicesHeading}</span>
+      </nav>
+      <h1 class="services-title">{servicesHeading}</h1>
+      <p class="formats-intro">{servicesIntro}</p>
+      <ServiceCards headingLevel="h2" />
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

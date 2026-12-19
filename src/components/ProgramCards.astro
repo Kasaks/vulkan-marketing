@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { programs, programPage } from '../data/programs.mjs';
+import '../styles/downloads.css';
+
+interface Props { headingLevel?: 'h2' | 'h3'; }
+const { headingLevel: Heading = 'h2' } = Astro.props;
+---
+<ul class="download-list">
+  {programs.map(program => (
+    <li>
+      <a class="download-card" href={programPage(program)}>
+        <Heading>{program.title}</Heading>
+        <p>{program.summary}</p>
+        <Icon name="arrow" size={20} />
+      </a>
+    </li>
+  ))}
+</ul>

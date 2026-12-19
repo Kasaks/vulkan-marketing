@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import Icon from '../../components/Icon.astro';
-import { programs, programPage } from '../../data/programs.mjs';
-import '../../styles/downloads.css';
+import ProgramCards from '../../components/ProgramCards.astro';
+import { programs } from '../../data/programs.mjs';
 
 const heading = "Центр загрузок";
 const description = "В своей работе мы часто сталкиваемся с однообразными действиями, которое отнимают много времени, мы стараемся их автоматизировать чтобы больше времени уделять более важным задачам. Такими инструментами автоматизации мы делимся с вами на этой странице";
@@ -16,19 +15,7 @@ const description = "В своей работе мы часто сталкива
       <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{heading}</span></nav>
       <h1>{heading}</h1>
       <p class="downloads-lead">{description}</p>
-      {programs.length ? (
-        <ul class="download-list">
-          {programs.map(program => (
-            <li>
-              <a class="download-card" href={programPage(program)}>
-                <h2>{program.title}</h2>
-                <p>{program.summary}</p>
-                <Icon name="arrow" size={20} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : <p class="download-empty">Пока нет опубликованных программ.</p>}
+      {programs.length ? <ProgramCards /> : <p class="download-empty">Пока нет опубликованных программ.</p>}
     </div>
   </main>
   <SiteFooter />

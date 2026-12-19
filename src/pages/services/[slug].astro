@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ProgramCards from '../../components/ProgramCards.astro';
+import { publishedArticles } from '../../data/articles';
+import { programs } from '../../data/programs.mjs';
+import { services, servicesHeading } from '../../data/site';
+import '../../styles/landing.css';
+import '../../styles/services.css';
+
+export function getStaticPaths() {
+  return services.map(service => ({ params: { slug: service.id }, props: { service } }));
+}
+
+interface Props { service: typeof services[number]; }
+const { service } = Astro.props;
+const relatedArticles = publishedArticles.filter(article => service.articleSlugs.includes(article.slug));
+---
+<BaseLayout title={`${service.title} — Вулкан Маркетинг`} description={service.overview[0]}>
+  <SiteHeader active="services" />
+  <main id="main" class="services-page">
+    <div class="container">
+      <nav class="blog-breadcrumbs" aria-label="Навигационная цепочка">
+        <a href="/">Главная</a><span aria-hidden="true">/</span>
+        <a href="/services/">{servicesHeading}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{service.title}</span>
+      </nav>
+      <div class="service-hero">
+        <div class="landing-copy">
+          <h1 class="services-title">{service.title}</h1>
+          {service.overview.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+        <div class="service-booking">
+          <span class="service-icon" aria-hidden="true"><Icon name={service.icon} size={27} /></span>
+          <div class="format-price"><strong>{service.price}</strong>{service.unit && <span>{service.unit}</span>}</div>
+          <a class="button button-primary" href="/#contact" data-dialog-open="contact-dialog" aria-haspopup="dialog">
+            Связаться <Icon name="arrow" size={18} />
+          </a>
+        </div>
+      </div>
+      <section class="service-includes" aria-labelledby="service-includes-title">
+        <h2 id="service-includes-title">Что входит</h2>
+        {typeof service.includes === 'string'
+          ? <p>{service.includes}</p>
+          : <ol>{service.includes.map(item => <li>{item}</li>)}</ol>}
+        {service.includesExtras && (
+          <>
+            <p>{service.includesExtras.title}</p>
+            <ul>{service.includesExtras.items.map(item => <li>{item}</li>)}</ul>
+          </>
+        )}
+      </section>
+      {relatedArticles.length > 0 && (
+        <section class="service-resources" aria-labelledby="service-blog-title">
+          <div class="service-section-heading">
+            <h2 id="service-blog-title">Блог об Авито</h2>
+            <a href="/blog/" class="button button-outline">Все статьи <Icon name="arrow" size={18} /></a>
+          </div>
+          <div class="blog-cards-grid">{relatedArticles.map(article => <ArticleCard article={article} />)}</div>
+        </section>
+      )}
+      {programs.length > 0 && (
+        <section class="service-resources" aria-labelledby="service-downloads-title">
+          <h2 id="service-downloads-title"><a href="/downloads/">Центр загрузок</a></h2>
+          <ProgramCards headingLevel="h3" />
+        </section>
+      )}
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
