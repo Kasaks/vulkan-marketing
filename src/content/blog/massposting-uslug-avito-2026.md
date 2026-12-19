@@ -24,7 +24,7 @@ coverInBody: true
 Чтобы найти то, что поменялось нужно открыть меню “три точки”, на компьютерах и телефонах это выглядит так:
 
 <figure>
-  <img src="/images/blog/massposting-uslug-avito-2026/02.webp" alt="" width="1237" height="1714" loading="lazy" decoding="async" />
+  <img src="/images/blog/massposting-uslug-avito-2026/02.webp" alt="" width="2322" height="1200" loading="lazy" decoding="async" />
   <figcaption>Как выглядит страница Профессиональный план на ПК и Мобильных</figcaption>
 </figure>
 
